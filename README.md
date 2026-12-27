@@ -19,7 +19,7 @@ In a Claude Code session:
 /plugin install clock --marketplace Maksim-Burtsev/claude-code-clock
 ```
 
-The clock shows up right away, no restart needed. In other open sessions, run `/reload-plugins`.
+Press `y` to add the marketplace, then pick a scope. The clock shows up right away, no restart needed. In other open sessions, run `/reload-plugins`.
 
 ## Time format
 
