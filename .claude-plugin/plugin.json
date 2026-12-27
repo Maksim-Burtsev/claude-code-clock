@@ -1,0 +1,14 @@
+{
+  "name": "clock",
+  "displayName": "Clock",
+  "version": "1.0.0",
+  "description": "The current time in the bottom right corner of Claude Code, on the permission mode line.",
+  "author": {
+    "name": "Maksim Burtsev",
+    "url": "https://github.com/Maksim-Burtsev"
+  },
+  "homepage": "https://github.com/Maksim-Burtsev/claude-code-clock",
+  "repository": "https://github.com/Maksim-Burtsev/claude-code-clock",
+  "license": "MIT",
+  "keywords": ["claude-code-mod", "clock", "time", "footer", "status-line"]
+}

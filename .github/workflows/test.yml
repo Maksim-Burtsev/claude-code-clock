@@ -1,0 +1,25 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 6 * * 1' # a new Claude Code may drop the label the clock is drawn in
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        claude-code: ['2.1.287', latest]
+    env:
+      TZ: America/New_York # not UTC, or the time zone tests would prove nothing
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm install --global @anthropic-ai/claude-code@${{ matrix.claude-code }}
+      - run: claude plugin validate --strict .
+      - run: claude plugin test .
