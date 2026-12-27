@@ -28,14 +28,13 @@ export const register: Register = on => {
   // SessionMode is the label at the right end of the permission mode line.
   on('ui.render', { component: 'SessionMode' }, async ($, e, next) => {
     // Claude Code's own settings for the times it shows, such as "done 9:44 PM".
-    const format = await $.settings.read({ key: 'timeFormat' })
-    const zone = await $.settings.read({ key: 'timeZone' })
+    const { timeFormat, timeZone } = await $.settings.read()
     const now = new Date(await $.clock.now())
 
     const time =
-      format === '24-hour-utc'
+      timeFormat === '24-hour-utc'
         ? `${show(now, 'h23', 'UTC')}Z`
-        : show(now, format === '12-hour' ? 'h12' : 'h23', zone as string | undefined)
+        : show(now, timeFormat === '12-hour' ? 'h12' : 'h23', timeZone as string | undefined)
 
     return next({ ...e, props: { ...e.props, modes: [...e.props.modes, time] } })
   })
