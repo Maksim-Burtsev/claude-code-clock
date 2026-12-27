@@ -19,7 +19,7 @@ In a Claude Code session:
 /plugin install clock --marketplace Maksim-Burtsev/claude-code-clock
 ```
 
-The clock appears at once, and in every new session. In other sessions that are already open, run `/reload-plugins`.
+The clock shows up right away, no restart needed. In other open sessions, run `/reload-plugins`.
 
 ## Time format
 
@@ -27,7 +27,7 @@ The clock follows Claude Code's own time settings.
 
 | You see | You set |
 | :-- | :-- |
-| `21:44` | nothing, this is the default |
+| `21:44` | nothing (the default) |
 | `9:44 PM` | `/config` → **Time format** → `12-hour` |
 | `17:44Z` | `/config` → **Time format** → `24-hour-utc` |
 | the time in another zone | [`timeZone`](https://code.claude.com/docs/en/settings-reference#timezone) in `settings.json`, handy over SSH |
@@ -36,9 +36,10 @@ A custom strftime pattern doesn't apply to the clock: it stays 24-hour.
 
 ## Good to know
 
-- It turns over on the minute, while Claude works and while it waits. After the computer sleeps, it's right again within five seconds.
+- The clock turns over on the minute, whether Claude is working or idle. After the computer sleeps, it catches up within five seconds.
 - It uses no network, files or model calls. The whole plugin is [about 40 lines of TypeScript](hooks/register.ts).
-- It needs Claude Code 2.1.287 or later, in a terminal. In a window narrower than about 75 columns, Claude Code may move the time to a row of its own.
+- Requires Claude Code 2.1.287 or later. Tested in the terminal, not in the desktop app.
+- In a terminal narrower than about 75 columns, Claude Code may move the time to a row of its own.
 
 ## Develop
 
