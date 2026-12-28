@@ -27,7 +27,8 @@ export const register: Register = on => {
 
   // SessionMode is the label at the right end of the permission mode line.
   on('ui.render', { component: 'SessionMode' }, async ($, e, next) => {
-    // Claude Code's own settings for the times it shows, such as "done 9:44 PM".
+    // `/config timeFormat=12-hour` turns 21:44 into 9:44 PM. The settings are Claude Code's
+    // own, for all the times it shows, so the clock matches its "done 9:44 PM".
     const { timeFormat, timeZone } = await $.settings.read()
     const now = new Date(await $.clock.now())
 

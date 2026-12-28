@@ -66,6 +66,9 @@ for (const [settings, text] of [
   [{ timeZone: 'UTC', timeFormat: '%I:%M %p' }, '00:05'],
   [{ timeZone: 'UTC', timeFormat: '24-hour' }, '00:05'],
   [{ timeZone: 'UTC', timeFormat: '12-hour' }, '12:05 AM'],
+  [{ timeZone: 'Asia/Tokyo', timeFormat: '12-hour' }, '9:05 AM'],
+  [{ timeZone: 'Etc/GMT-12', timeFormat: '12-hour' }, '12:05 PM'],
+  [{ timeZone: 'America/New_York', timeFormat: '12-hour' }, '7:05 PM'],
   [{ timeZone: 'Asia/Tokyo', timeFormat: '24-hour' }, '09:05'],
   [{ timeZone: 'Asia/Tokyo', timeFormat: '24-hour-utc' }, '00:05Z'],
 ] as const) {
