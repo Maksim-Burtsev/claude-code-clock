@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "clock",
-      "description": "The current time in the bottom right corner of Claude Code, on the permission mode line.",
+      "description": "The current time in the bottom right corner of Claude Code, on the permission mode line. 24-hour, or AM/PM with /config timeFormat=12-hour",
       "source": "./",
       "category": "productivity"
     }
