@@ -36,7 +36,9 @@ The clock starts out 24-hour. To switch to AM/PM, type:
   </picture>
 </p>
 
-`/config timeFormat=24-hour` switches back. This is Claude Code's own setting, so `done 12:03 AM` after a reply follows it too, and every open session picks it up within five seconds. You can also ask Claude: it's `timeFormat` in `~/.claude/settings.json`.
+`/config timeFormat=24-hour` switches back. It's Claude Code's own setting, so the `done 12:03 AM` after a reply changes too. Every open session follows within five seconds.
+
+You can also ask Claude to switch it: the key is `timeFormat` in `~/.claude/settings.json`.
 
 | You see | You set |
 | :-- | :-- |
